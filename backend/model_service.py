@@ -10,13 +10,28 @@ from typing import Any, Dict, List
 
 import numpy as np
 import pandas as pd
-from sklearn.ensemble import GradientBoostingRegressor, RandomForestRegressor
+from sklearn.ensemble import (
+    AdaBoostRegressor,
+    ExtraTreesRegressor,
+    GradientBoostingRegressor,
+    HistGradientBoostingRegressor,
+    RandomForestRegressor,
+)
 from sklearn.impute import SimpleImputer
-from sklearn.linear_model import Lasso, LinearRegression, Ridge
+from sklearn.linear_model import (
+    BayesianRidge,
+    ElasticNet,
+    HuberRegressor,
+    Lasso,
+    LinearRegression,
+    Ridge,
+)
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from sklearn.model_selection import train_test_split
+from sklearn.neighbors import KNeighborsRegressor
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
+from sklearn.svm import SVR
 from sklearn.tree import DecisionTreeRegressor
 
 
@@ -49,9 +64,17 @@ MODEL_NAMES = {
     "linear_regression": "Linear Regression",
     "ridge_regression": "Ridge Regression",
     "lasso_regression": "Lasso Regression",
+    "elastic_net": "Elastic Net Regression",
+    "bayesian_ridge": "Bayesian Ridge Regression",
+    "huber_regression": "Huber Regressor",
     "decision_tree": "Decision Tree Regressor",
     "random_forest": "Random Forest Regressor",
+    "extra_trees": "Extra Trees Regressor",
     "gradient_boosting": "Gradient Boosting Regressor",
+    "hist_gradient_boosting": "Histogram Gradient Boosting Regressor",
+    "ada_boost": "AdaBoost Regressor",
+    "k_neighbors": "K-Neighbors Regressor",
+    "svr": "Support Vector Regressor",
 }
 
 DEFAULT_RUN_CONFIG = {
@@ -433,6 +456,42 @@ def create_model(model_id: str, params: Dict[str, Any], random_state: int):
             ),
         )
 
+    if model_id == "elastic_net":
+        return make_pipeline(
+            SimpleImputer(strategy="median"),
+            StandardScaler(),
+            ElasticNet(
+                alpha=get_float(params, "alpha", 0.01),
+                l1_ratio=get_float(params, "l1_ratio", 0.5),
+                max_iter=get_int(params, "max_iter", 5000),
+                random_state=random_state,
+            ),
+        )
+
+    if model_id == "bayesian_ridge":
+        return make_pipeline(
+            SimpleImputer(strategy="median"),
+            StandardScaler(),
+            BayesianRidge(
+                fit_intercept=get_bool(params, "fit_intercept", True),
+                alpha_1=get_float(params, "alpha_1", 0.000001),
+                alpha_2=get_float(params, "alpha_2", 0.000001),
+                lambda_1=get_float(params, "lambda_1", 0.000001),
+                lambda_2=get_float(params, "lambda_2", 0.000001),
+            ),
+        )
+
+    if model_id == "huber_regression":
+        return make_pipeline(
+            SimpleImputer(strategy="median"),
+            StandardScaler(),
+            HuberRegressor(
+                epsilon=get_float(params, "epsilon", 1.35),
+                alpha=get_float(params, "alpha", 0.0001),
+                max_iter=get_int(params, "max_iter", 200),
+            ),
+        )
+
     if model_id == "decision_tree":
         return make_pipeline(
             SimpleImputer(strategy="median"),
@@ -457,6 +516,19 @@ def create_model(model_id: str, params: Dict[str, Any], random_state: int):
             ),
         )
 
+    if model_id == "extra_trees":
+        return make_pipeline(
+            SimpleImputer(strategy="median"),
+            ExtraTreesRegressor(
+                n_estimators=get_int(params, "n_estimators", 300),
+                max_depth=get_int(params, "max_depth", 18),
+                min_samples_split=get_int(params, "min_samples_split", 2),
+                min_samples_leaf=get_int(params, "min_samples_leaf", 1),
+                random_state=random_state,
+                n_jobs=-1,
+            ),
+        )
+
     if model_id == "gradient_boosting":
         return make_pipeline(
             SimpleImputer(strategy="median"),
@@ -465,6 +537,55 @@ def create_model(model_id: str, params: Dict[str, Any], random_state: int):
                 learning_rate=get_float(params, "learning_rate", 0.05),
                 max_depth=get_int(params, "max_depth", 3),
                 random_state=random_state,
+            ),
+        )
+
+    if model_id == "hist_gradient_boosting":
+        return make_pipeline(
+            SimpleImputer(strategy="median"),
+            HistGradientBoostingRegressor(
+                max_iter=get_int(params, "max_iter", 300),
+                learning_rate=get_float(params, "learning_rate", 0.05),
+                max_depth=get_int(params, "max_depth", 8),
+                l2_regularization=get_float(params, "l2_regularization", 0.0),
+                random_state=random_state,
+            ),
+        )
+
+    if model_id == "ada_boost":
+        return make_pipeline(
+            SimpleImputer(strategy="median"),
+            AdaBoostRegressor(
+                n_estimators=get_int(params, "n_estimators", 300),
+                learning_rate=get_float(params, "learning_rate", 0.05),
+                random_state=random_state,
+            ),
+        )
+
+    if model_id == "k_neighbors":
+        return make_pipeline(
+            SimpleImputer(strategy="median"),
+            StandardScaler(),
+            KNeighborsRegressor(
+                n_neighbors=get_int(params, "n_neighbors", 8),
+                p=get_int(params, "p", 2),
+                weights=(
+                    "distance"
+                    if get_bool(params, "distance_weights", True)
+                    else "uniform"
+                ),
+            ),
+        )
+
+    if model_id == "svr":
+        return make_pipeline(
+            SimpleImputer(strategy="median"),
+            StandardScaler(),
+            SVR(
+                C=get_float(params, "c", 10.0),
+                epsilon=get_float(params, "epsilon", 0.1),
+                gamma=get_float(params, "gamma", 0.1),
+                kernel="rbf",
             ),
         )
 

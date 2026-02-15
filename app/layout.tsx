@@ -4,9 +4,12 @@ import Link from "next/link";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Ship Energy Studio",
+  title: "Predictive Modeling Workbench",
   description:
-    "Professional model workbench for ship energy forecasting with configurable ML models."
+    "Multi-dataset predictive modeling workspace with configurable ML models and run analytics.",
+  icons: {
+    icon: "/icon.svg"
+  }
 };
 
 export default function RootLayout({
@@ -17,22 +20,19 @@ export default function RootLayout({
       <body>
         <div className="app-shell">
           <div className="promo-strip" role="status" aria-live="polite">
-            Storefront visual mode with single-model execution.
+            Multi-dataset predictive modeling workspace.
           </div>
           <header className="topbar">
             <div className="topbar-inner">
               <Link className="brand" href="/">
                 <span className="brand-mark" aria-hidden="true">
-                  SE
+                  PM
                 </span>
-                <span>Ship Energy Studio</span>
+                <span className="brand-name">Predictive Modeling Workbench</span>
               </Link>
               <nav className="topnav" aria-label="Primary navigation">
-                <Link href="/">Model Showcase</Link>
+                <Link href="/">Workbench</Link>
                 <Link href="/datasets">Datasets</Link>
-                <span className="status-pill" aria-label="Execution mode">
-                  Single Run Mode
-                </span>
               </nav>
             </div>
           </header>

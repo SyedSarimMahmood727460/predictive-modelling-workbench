@@ -149,9 +149,9 @@ export function ModelWorkbench() {
     <div className="storefront-layout" aria-live="polite">
       <section className="workbench-grid">
         <article className="card catalog-card">
-          <h2>Model Showcase</h2>
+          <h2>Model Catalog</h2>
           <p className="section-copy">
-            Select one model card. The backend will execute only the selected model.
+            Select a model, configure its parameters, and run predictions.
           </p>
 
           {isLoadingModels ? (

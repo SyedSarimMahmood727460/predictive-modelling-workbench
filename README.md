@@ -1,4 +1,4 @@
-# Ship Energy Studio
+# Predictive Modeling Workbench
 
 Next.js frontend + Python model backend with reusable prepared dataframes.
 
