@@ -155,7 +155,16 @@ def resolve_cache_root() -> Path:
             configured_path = (Path.cwd() / configured_path).resolve()
         return configured_path
 
-    return (Path(__file__).resolve().parent.parent / DATAFRAME_ROOT_DIRNAME).resolve()
+    candidates = [
+        (Path.cwd() / DATAFRAME_ROOT_DIRNAME).resolve(),
+        (Path(__file__).resolve().parent / DATAFRAME_ROOT_DIRNAME).resolve(),
+        (Path(__file__).resolve().parent.parent / DATAFRAME_ROOT_DIRNAME).resolve(),
+    ]
+    for candidate in candidates:
+        if candidate.exists() and candidate.is_dir():
+            return candidate
+
+    return candidates[0]
 
 
 def build_dataset_cache_key(dataset_dir: Path, dataset_id: str | None = None) -> str:
@@ -702,8 +711,6 @@ def parse_args() -> argparse.Namespace:
 def main() -> int:
     args = parse_args()
     dataset_dir = Path(args.dataset_dir)
-    if not dataset_dir.exists():
-        raise FileNotFoundError(f"Dataset directory not found: {dataset_dir}")
 
     params = parse_object_payload(args.params, "Params")
     run_config = sanitize_run_config(parse_object_payload(args.config, "Config"))

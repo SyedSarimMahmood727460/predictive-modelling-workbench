@@ -39,11 +39,19 @@ class RunRequest(BaseModel):
     modelId: str = Field(min_length=1)
     params: Dict[str, Any] = Field(default_factory=dict)
     runConfig: Dict[str, Any] = Field(default_factory=dict)
+    datasetId: str = ""
 
 
 @app.get("/health")
 def health() -> Dict[str, Any]:
-    return {"status": "ok", "datasetDir": str(DATASET_DIR)}
+    dataframe_dir = os.environ.get("MODEL_DATAFRAME_DIR", "dataframes")
+    dataset_id = os.environ.get("MODEL_DATASET_ID", "")
+    return {
+        "status": "ok",
+        "datasetDir": str(DATASET_DIR),
+        "dataframeDir": dataframe_dir,
+        "datasetId": dataset_id,
+    }
 
 
 @app.get("/models")
@@ -58,18 +66,17 @@ def run_model(request: RunRequest) -> Dict[str, Any]:
             status_code=400, detail=f"Unsupported model '{request.modelId}'."
         )
 
-    if not DATASET_DIR.exists():
-        raise HTTPException(
-            status_code=500, detail=f"Dataset directory not found: {DATASET_DIR}"
-        )
-
     try:
         run_config = sanitize_run_config(request.runConfig)
+        dataset_id = request.datasetId.strip() or os.environ.get(
+            "MODEL_DATASET_ID", ""
+        ).strip()
         result = evaluate_model(
             request.modelId,
             request.params,
             DATASET_DIR,
             run_config,
+            dataset_id or None,
         )
         return {"result": result}
     except HTTPException:
