@@ -32,6 +32,7 @@ export interface DatasetSummary {
   name: string;
   description: string;
   fileCount: number;
+  downloadUrl: string;
 }
 
 export interface DatasetFile {

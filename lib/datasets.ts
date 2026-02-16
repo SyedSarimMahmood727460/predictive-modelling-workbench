@@ -5,6 +5,8 @@ import { DatasetFile, DatasetSummary, FilePreviewResponse, PreviewRow } from "@/
 
 export const DATASET_ID = "ms-smyril-2010";
 const DATASET_ROOT = path.join(process.cwd(), "rawdata");
+const DATASET_DOWNLOAD_URL =
+  "https://github.com/AllDataSets/MS-Smyril-Sensor-Dataset-2010-/releases/tag/data-ms-smyril-2010-v1.0.0";
 
 export function getDatasetSummaries(): DatasetSummary[] {
   return [
@@ -13,7 +15,8 @@ export function getDatasetSummaries(): DatasetSummary[] {
       name: "MS Smyril Sensor Dataset (2010)",
       description:
         "Raw multi-sensor CSV files used for ship energy consumption prediction.",
-      fileCount: 20
+      fileCount: 20,
+      downloadUrl: DATASET_DOWNLOAD_URL
     }
   ];
 }

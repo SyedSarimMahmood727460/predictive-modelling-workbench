@@ -22,9 +22,19 @@ export default function DatasetsPage() {
             <p className="meta">
               <strong>{dataset.fileCount}</strong> files
             </p>
-            <Link className="action-button" href={`/datasets/${dataset.id}`}>
-              Open files
-            </Link>
+            <div className="button-row">
+              <Link className="action-button" href={`/datasets/${dataset.id}`}>
+                Show files
+              </Link>
+              <a
+                className="inline-button dataset-download-button"
+                href={dataset.downloadUrl}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Download zip
+              </a>
+            </div>
           </article>
         ))}
       </div>

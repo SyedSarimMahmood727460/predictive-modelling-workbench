@@ -378,6 +378,24 @@ p {
   font-weight: 700;
 }
 
+.button-row {
+  margin-top: 0.8rem;
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.button-row .action-button {
+  margin-top: 0;
+}
+
+.button-row .action-button,
+.button-row .dataset-download-button {
+  min-height: 2.7rem;
+  padding: 0.66rem 0.98rem;
+}
+
 .param-grid {
   margin-top: 0.85rem;
   border: 1px solid rgba(180, 83, 9, 0.2);
@@ -455,6 +473,19 @@ p {
 .inline-button:hover,
 .inline-button:focus-visible {
   background: rgba(180, 83, 9, 0.22);
+}
+
+.dataset-download-button {
+  border: 1px solid rgba(146, 64, 14, 0.35);
+  background: rgba(255, 255, 255, 0.92);
+  color: #7c2d12;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+}
+
+.dataset-download-button:hover,
+.dataset-download-button:focus-visible {
+  background: rgba(255, 243, 224, 0.96);
+  border-color: rgba(146, 64, 14, 0.55);
 }
 
 .error-banner {

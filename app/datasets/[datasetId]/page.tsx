@@ -29,6 +29,16 @@ export default async function DatasetDetailPage({
       <p className="section-copy">{dataset.description}</p>
       <p className="meta">Files available: {files.length}</p>
       <p>
+        <a
+          className="inline-button dataset-download-button"
+          href={dataset.downloadUrl}
+          target="_blank"
+          rel="noreferrer"
+        >
+          Download dataset zip
+        </a>
+      </p>
+      <p>
         <Link className="text-link" href="/datasets">
           Back to all datasets
         </Link>
