@@ -6,7 +6,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Predictive Modeling Workbench",
   description:
-    "Multi-dataset predictive modeling workspace with configurable ML models and run analytics.",
+    "Landing, database explorer, and workbench for multi-dataset predictive modeling.",
   icons: {
     icon: "/icon.svg"
   }
@@ -20,7 +20,7 @@ export default function RootLayout({
       <body>
         <div className="app-shell">
           <div className="promo-strip" role="status" aria-live="polite">
-            Multi-dataset predictive modeling workspace.
+            Explore datasets, run models, and review production-ready prediction metrics.
           </div>
           <header className="topbar">
             <div className="topbar-inner">
@@ -31,8 +31,9 @@ export default function RootLayout({
                 <span className="brand-name">Predictive Modeling Workbench</span>
               </Link>
               <nav className="topnav" aria-label="Primary navigation">
-                <Link href="/">Workbench</Link>
-                <Link href="/datasets">Datasets</Link>
+                <Link href="/">Home</Link>
+                <Link href="/workbench">Workbench</Link>
+                <Link href="/database">Database</Link>
               </nav>
             </div>
           </header>

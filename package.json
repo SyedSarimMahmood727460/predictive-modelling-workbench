@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "snapshot:dataset": "node scripts/build-dataset-snapshot.mjs --dataset-id ms-smyril-2010 --input-dir rawdata --output dataframes/ms-smyril-2010/dataset-snapshot.json --preview-rows 12"
   },
   "dependencies": {
     "next": "^15.2.6",

@@ -2,6 +2,9 @@
   --bg-canvas: #f7f3eb;
   --bg-soft: #fffaf0;
   --bg-accent: #ffe4b5;
+  --accent-teal: #14b8a6;
+  --accent-cyan: #06b6d4;
+  --accent-navy: #17344d;
   --text-main: #1f2937;
   --text-muted: #4b5563;
   --border-soft: #e5d7b6;
@@ -143,6 +146,158 @@ a {
 .page-grid {
   display: grid;
   gap: 1.2rem;
+}
+
+.landing-stack {
+  display: grid;
+  gap: 1rem;
+}
+
+.landing-hero {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(180, 83, 9, 0.24);
+  border-radius: 22px;
+  padding: clamp(1.25rem, 2.6vw, 2rem);
+  background:
+    radial-gradient(circle at 10% 12%, rgba(251, 191, 36, 0.24), transparent 34%),
+    radial-gradient(circle at 92% 20%, rgba(245, 158, 11, 0.16), transparent 30%),
+    linear-gradient(130deg, rgba(255, 255, 255, 0.94), rgba(255, 248, 235, 0.94));
+  box-shadow: 0 22px 36px rgba(120, 53, 15, 0.12);
+}
+
+.landing-hero h1 {
+  max-width: 16ch;
+  color: #1f2937;
+}
+
+.hero-search {
+  margin-top: 1rem;
+  border: 1px solid rgba(20, 184, 166, 0.35);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  padding: 0.45rem 0.62rem 0.45rem 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  box-shadow: 0 10px 14px rgba(23, 52, 77, 0.08);
+}
+
+.hero-search span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: linear-gradient(120deg, var(--accent-cyan), #0891b2);
+  color: #fff;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.58rem;
+}
+
+.hero-search p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #37556d;
+  font-weight: 700;
+}
+
+.landing-actions {
+  margin-top: 0.95rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: stretch;
+}
+
+.landing-actions .action-button,
+.landing-actions .landing-secondary-button {
+  margin-top: 0;
+  min-height: 2.7rem;
+  padding: 0.66rem 0.98rem;
+}
+
+.landing-secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 800;
+  color: #7c2d12;
+  border: 1px solid rgba(146, 64, 14, 0.38);
+  background: rgba(255, 246, 232, 0.95);
+}
+
+.landing-secondary-button:hover,
+.landing-secondary-button:focus-visible {
+  background: rgba(255, 236, 204, 0.95);
+  border-color: rgba(124, 45, 18, 0.55);
+}
+
+.landing-highlights {
+  display: grid;
+  gap: 0.72rem;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+}
+
+.landing-highlight-card {
+  border: 1px solid rgba(20, 184, 166, 0.2);
+  border-radius: 14px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(238, 250, 252, 0.86)),
+    linear-gradient(130deg, rgba(56, 189, 248, 0.15), transparent 45%);
+  padding: 0.72rem 0.78rem;
+  display: grid;
+  gap: 0.08rem;
+}
+
+.landing-highlight-card strong {
+  font-size: 1.16rem;
+  color: var(--accent-navy);
+}
+
+.landing-highlight-card span {
+  color: #4b6072;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.landing-cards {
+  display: grid;
+  gap: 0.8rem;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+}
+
+.landing-info-card {
+  border-color: rgba(120, 53, 15, 0.16);
+  background:
+    linear-gradient(165deg, rgba(255, 255, 255, 0.95), rgba(255, 248, 235, 0.9)),
+    linear-gradient(130deg, rgba(251, 191, 36, 0.12), transparent 55%);
+}
+
+.landing-info-card h2 {
+  color: #7c2d12;
+}
+
+.landing-workflow {
+  border-color: rgba(20, 184, 166, 0.24);
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.96), rgba(238, 248, 254, 0.9)),
+    linear-gradient(130deg, rgba(14, 165, 233, 0.12), transparent 55%);
+}
+
+.workflow-list {
+  margin: 0.2rem 0 0;
+  padding-left: 1.2rem;
+  color: #3c5366;
+  font-weight: 700;
+}
+
+.workflow-list li {
+  margin: 0.36rem 0;
 }
 
 .hero {
@@ -673,6 +828,24 @@ tbody tr:hover {
 
   .hero-actions .action-button {
     width: 100%;
+  }
+
+  .landing-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .landing-actions .action-button,
+  .landing-actions .landing-secondary-button {
+    width: 100%;
+  }
+
+  .hero-search {
+    width: 100%;
+    border-radius: 14px;
+    display: grid;
+    grid-template-columns: auto 1fr;
   }
 
   .card {
