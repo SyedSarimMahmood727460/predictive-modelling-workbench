@@ -1,9 +1,12 @@
 import Link from "next/link";
 
+import { HeroNav } from "@/components/hero-nav";
+
 export default function HomePage() {
   return (
     <div className="landing-stack">
-      <section className="landing-hero">
+      <section className="hero landing-hero">
+        <HeroNav active="home" />
         <p className="eyebrow">Predictive Intelligence</p>
         <h1>Operational forecasting platform for data-driven decision making.</h1>
         <p className="hero-copy">
@@ -27,9 +30,11 @@ export default function HomePage() {
             Configure model parameters, run training jobs, and review key metrics
             including RMSE, MAE, R2, and residual behavior.
           </p>
-          <Link className="text-link" href="/workbench">
-            Go to Workbench
-          </Link>
+          <div className="button-row">
+            <Link className="action-button" href="/workbench">
+              Go to Workbench
+            </Link>
+          </div>
         </article>
 
         <article className="card landing-info-card">
@@ -38,9 +43,11 @@ export default function HomePage() {
             Explore available datasets, inspect files, preview records, and access
             downloadable dataset archives.
           </p>
-          <Link className="text-link" href="/database">
-            Go to Database
-          </Link>
+          <div className="button-row">
+            <Link className="action-button" href="/database">
+              Go to Database
+            </Link>
+          </div>
         </article>
       </section>
     </div>

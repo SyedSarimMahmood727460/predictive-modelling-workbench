@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { DatasetFileBrowser } from "@/components/dataset-file-browser";
+import { HeroNav } from "@/components/hero-nav";
 import { getDatasetSummaries, listDatasetFiles } from "@/lib/datasets";
 
 interface DatasetDetailPageProps {
@@ -24,25 +25,26 @@ export default async function DatasetDetailPage({
 
   return (
     <section className="dataset-page">
-      <p className="eyebrow">Dataset explorer</p>
-      <h1>{dataset.name}</h1>
-      <p className="section-copy">{dataset.description}</p>
-      <p className="meta">Files available: {files.length}</p>
-      <p>
-        <a
-          className="inline-button dataset-download-button"
-          href={dataset.downloadUrl}
-          target="_blank"
-          rel="noreferrer"
-        >
-          Download dataset zip
-        </a>
-      </p>
-      <p>
-        <Link className="text-link" href="/database">
-          Back to database
-        </Link>
-      </p>
+      <section className="hero">
+        <HeroNav active="database" />
+        <p className="eyebrow">Dataset explorer</p>
+        <h1>{dataset.name}</h1>
+        <p className="hero-copy">{dataset.description}</p>
+        <p className="meta">Files available: {files.length}</p>
+        <div className="button-row">
+          <a
+            className="inline-button dataset-download-button"
+            href={dataset.downloadUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Download dataset zip
+          </a>
+          <Link className="landing-secondary-button" href="/database">
+            Back to database
+          </Link>
+        </div>
+      </section>
 
       <DatasetFileBrowser datasetId={dataset.id} files={files} />
     </section>

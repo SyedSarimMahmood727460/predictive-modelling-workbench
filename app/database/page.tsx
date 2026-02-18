@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { HeroNav } from "@/components/hero-nav";
 import { getDatasetSummaries } from "@/lib/datasets";
 
 export default function DatabasePage() {
@@ -7,13 +8,15 @@ export default function DatabasePage() {
 
   return (
     <section className="dataset-page">
-      <p className="eyebrow">Dataset catalog</p>
-      <h1>Available datasets</h1>
-      <p className="section-copy">
-        Click a dataset to inspect all available CSV files and preview individual
-        records before running predictions.
-      </p>
-
+      <section className="hero">
+        <HeroNav active="database" />
+        <p className="eyebrow">Dataset catalog</p>
+        <h1>Available datasets</h1>
+        <p className="hero-copy">
+          Click a dataset to inspect all available CSV files and preview individual
+          records before running predictions.
+        </p>
+      </section>
       <div className="dataset-cards">
         {datasets.map((dataset) => (
           <article className="card dataset-card" key={dataset.id}>
