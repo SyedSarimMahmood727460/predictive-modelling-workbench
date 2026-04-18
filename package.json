@@ -10,7 +10,7 @@
     "snapshot:dataset": "node scripts/build-dataset-snapshot.mjs --dataset-id ms-smyril-2010 --input-dir rawdata --output dataframes/ms-smyril-2010/dataset-snapshot.json --preview-rows 12"
   },
   "dependencies": {
-    "next": "^15.2.6",
+    "next": "15.2.8",
     "react": "^19.0.1",
     "react-dom": "^19.0.1"
   },
